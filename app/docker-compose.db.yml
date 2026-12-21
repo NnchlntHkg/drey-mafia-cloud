@@ -1,0 +1,21 @@
+# Только база данных — отдельный сетевой сервис для Лаб 0 и 1.
+# Бэкенд и фронт пока запускаются без Docker (их контейнеризуем в Лабе 2).
+#
+#   docker compose -f app/docker-compose.db.yml up -d
+#
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: snake-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-snake}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-snake}
+      POSTGRES_DB: ${POSTGRES_DB:-snake}
+    ports:
+      - "127.0.0.1:5432:5432"   # наружу только на localhost
+    volumes:
+      - snake-pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  snake-pgdata:

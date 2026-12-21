@@ -1,0 +1,111 @@
+:root {
+  --bg: #fafaf9;
+  --fg: #18181b;
+  --muted: #8a8a8f;
+  --line: #e7e7e9;
+  --cell: #f1f1f2;
+  --accent: #e5484d;
+  --overlay: rgba(250, 250, 249, 0.96);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111113;
+    --fg: #ededef;
+    --muted: #7b7b82;
+    --line: #26262a;
+    --cell: #18181b;
+    --accent: #ff6369;
+    --overlay: rgba(17, 17, 19, 0.96);
+  }
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+/* Поле подстраивается под окно: по высоте за вычетом шапки и подсказок,
+   по ширине — за вычетом таблицы рекордов */
+:root { --size: clamp(300px, min(100vh - 200px, 100vw - 420px), 760px); }
+main {
+  min-height: 100vh; max-width: calc(var(--size) + 380px);
+  margin: 0 auto; padding: 32px 24px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+b, .big, ol strong { font-variant-numeric: tabular-nums; }
+
+header {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin-bottom: 24px;
+}
+.logo { font-weight: 650; font-size: 22px; letter-spacing: -0.02em; }
+.scores { display: flex; gap: 24px; color: var(--muted); font-size: 16px; }
+.scores b { color: var(--fg); font-weight: 600; margin-left: 4px; }
+
+.layout { display: flex; gap: 56px; }
+section { flex: 0 0 var(--size); }
+aside { flex: 1 1 260px; min-width: 0; }
+
+.board { position: relative; width: var(--size); height: var(--size); }
+canvas { display: block; width: 100%; height: 100%; border: 1px solid var(--line); border-radius: 12px; }
+.overlay {
+  position: absolute; inset: 0; border-radius: 12px;
+  background: var(--overlay);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+}
+.big { font-size: 56px; font-weight: 650; letter-spacing: -0.03em; margin: 0 0 16px; }
+
+form { display: flex; gap: 8px; justify-content: center; }
+input {
+  width: 160px; padding: 9px 12px; font: inherit; color: var(--fg);
+  background: transparent; border: 1px solid var(--line); border-radius: 8px;
+  outline: none;
+}
+input:focus { border-color: var(--fg); }
+button {
+  padding: 9px 16px; font: inherit; font-weight: 550; cursor: pointer;
+  color: var(--bg); background: var(--fg); border: 1px solid var(--fg); border-radius: 8px;
+}
+button:hover { opacity: 0.85; }
+button.ghost { color: var(--fg); background: transparent; border-color: var(--line); margin-top: 4px; }
+
+.hint { color: var(--muted); font-size: 13px; margin: 8px 0 0; min-height: 1em; }
+.keys { text-align: center; }
+.error { color: var(--accent); font-size: 13px; }
+
+h2 {
+  font-size: 13px; font-weight: 500; color: var(--muted);
+  margin: 0 0 8px; text-transform: uppercase; letter-spacing: 0.06em;
+}
+ol { list-style: none; margin: 0; padding: 0; }
+ol li {
+  display: flex; gap: 12px; align-items: baseline;
+  padding: 8px 10px; margin: 0 -10px; border-radius: 8px;
+}
+ol li + li { box-shadow: 0 -1px 0 var(--line); }
+ol li i { font-style: normal; color: var(--muted); min-width: 22px; font-variant-numeric: tabular-nums; }
+ol li span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ol li strong { font-weight: 600; }
+ol li.me { background: var(--fg); color: var(--bg); box-shadow: none; }
+ol li.me i { color: var(--bg); opacity: 0.6; }
+ol li.me + li { box-shadow: none; }
+li.muted { color: var(--muted); }
+.me-row { margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--line); }
+
+.touch { display: none; text-align: center; margin-top: 12px; }
+.touch button { width: 56px; height: 44px; margin: 3px; color: var(--fg); background: var(--cell); border-color: var(--line); }
+@media (hover: none) { .touch { display: block; } .keys { display: none; } }
+
+/* Узкий экран: таблица уходит под поле, поле во всю ширину */
+@media (max-width: 760px) {
+  :root { --size: min(100vw - 40px, 100vh - 260px); }
+  main { max-width: none; justify-content: flex-start; padding-top: 24px; }
+  .layout { flex-direction: column; gap: 32px; }
+}
+
+footer { margin-top: 32px; }
