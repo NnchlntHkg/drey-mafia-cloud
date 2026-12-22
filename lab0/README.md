@@ -57,7 +57,7 @@ CREATE TABLE scores (
 
 Раз очки отправляет браузер, рекорд можно подделать обычным curl'ом. Поэтому бэкенд делает базовые проверки:
 - ник от 1 до 20 символов, только буквы, цифры, пробел и `._-` (никаких `<script>`);
-- очков минимум 1 и максимум 2000;
+- очков минимум 1 и максимум 397: на поле 400 клеток, 3 из них змейка занимает на старте;
 - очков не больше, чем `duration_ms / 60`. Змейка не ходит быстрее одного шага в 60 мс, а на одну еду нужен хотя бы один шаг. Так 500 очков за 3 секунды получают `422`.
 
 Это не настоящий античит: честнее было бы гонять игру на сервере. Для лабы такого достаточно, и это хорошая иллюстрация того, что клиенту доверять нельзя.
@@ -68,7 +68,8 @@ CREATE TABLE scores (
 
 **Windows (cmd):**
 ```
-cd путь\к\drey-mafia-cloud
+git clone https://github.com/NnchlntHkg/drey-mafia-cloud
+cd drey-mafia-cloud
 copy app\.env.example app\.env
 docker compose -f app\docker-compose.db.yml up -d
 python -m venv .venv
@@ -79,6 +80,8 @@ python app\backend\app.py
 
 **Linux / macOS / WSL:**
 ```bash
+git clone https://github.com/NnchlntHkg/drey-mafia-cloud
+cd drey-mafia-cloud
 cp app/.env.example app/.env
 docker compose -f app/docker-compose.db.yml up -d
 python3 -m venv .venv && source .venv/bin/activate
@@ -133,7 +136,3 @@ Game over и сохранение рекорда:
 
 Записи в базе. У Миши две партии, а в топе он один, со своим лучшим результатом:
 ![](img/db.jpg)
-
-## Как оно было
-
-<!-- TODO: своими словами, честно: что было непонятно, что сломалось, как чинили -->

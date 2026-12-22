@@ -35,7 +35,7 @@ FRONTEND_DIR = os.getenv(
 # а за одну еду нужно сделать хотя бы один шаг. Значит, за duration_ms
 # нельзя честно набрать больше duration_ms / TICK_MIN_MS очков.
 TICK_MIN_MS = 60
-MAX_SCORE = 2000                     # на поле 20x20 больше просто не влезет
+MAX_SCORE = 20 * 20 - 3              # поле 20x20 минус стартовая длина змейки: больше не съесть
 NICK_RE = re.compile(r"^[\w\- .]{1,20}$", re.UNICODE)
 
 app = Flask(__name__)
