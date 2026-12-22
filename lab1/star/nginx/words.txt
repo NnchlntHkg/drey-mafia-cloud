@@ -1,0 +1,10 @@
+index.html
+admin
+login
+.git/config
+.htpasswd
+files
+backup.zip
+config.php
+secret.env
+robots.txt
