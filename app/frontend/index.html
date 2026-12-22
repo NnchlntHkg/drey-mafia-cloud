@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>snake</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <span class="logo">snake</span>
+      <span class="scores">
+        <span>счёт <b id="score">0</b></span>
+        <span>лучший <b id="best">0</b></span>
+      </span>
+    </header>
+
+    <div class="layout">
+      <section>
+        <div class="board">
+          <canvas id="canvas" width="400" height="400"></canvas>
+
+          <div id="overlay" class="overlay">
+            <div id="start-screen">
+              <button id="start-btn">Играть</button>
+              <p class="hint">или пробел</p>
+            </div>
+
+            <div id="over-screen" hidden>
+              <p class="big" id="final-score">0</p>
+              <form id="save-form">
+                <input id="nickname" placeholder="ник" maxlength="20" required autocomplete="off">
+                <button type="submit">Сохранить</button>
+              </form>
+              <p id="save-msg" class="hint"></p>
+              <button id="again-btn" class="ghost">Ещё раз</button>
+            </div>
+
+            <div id="pause-screen" hidden>
+              <p class="big">пауза</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="hint keys">←↑↓→ или WASD · пробел — пауза</p>
+
+        <div class="touch">
+          <button data-dir="up">↑</button>
+          <div>
+            <button data-dir="left">←</button>
+            <button data-dir="down">↓</button>
+            <button data-dir="right">→</button>
+          </div>
+        </div>
+      </section>
+
+      <aside>
+        <h2>Лучшие</h2>
+        <ol id="top"><li class="muted">…</li></ol>
+        <div id="me" class="me-row" hidden></div>
+        <p id="error" class="error" hidden></p>
+      </aside>
+    </div>
+
+    <footer class="hint">backend: <span id="instance">—</span></footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
