@@ -1,0 +1,8 @@
+# Только для сравнения. Не используется в Compose.
+FROM python:3.13-slim
+WORKDIR /srv
+COPY . .
+RUN pip download -r requirements.txt -d /wheels
+RUN pip install --no-index --find-links=/wheels -r requirements.txt
+ENV SERVE_FRONTEND=0
+CMD ["python", "app.py"]
