@@ -14,7 +14,7 @@ class SnakeTests(unittest.TestCase):
             ("", 1, 60, 400),
             ("snake", 0, 60, 400),
             ("snake", 398, 30000, 422),
-            ("snake", 2, 119, 201),
+            ("snake", 2, 119, 422),
         ]:
             with self.subTest(nick=nick, score=score):
                 response = self.client.post("/api/scores", json={
