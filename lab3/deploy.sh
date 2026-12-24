@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-export SNAKE_PASSWORD=$(openssl rand -hex 24)
+export SNAKE_PASSWORD=${SNAKE_PASSWORD:-$(openssl rand -hex 24)}
 echo "::add-mask::$SNAKE_PASSWORD"
 cat > "$RUNNER_TEMP/override.yml" <<'YAML'
 services:
@@ -20,3 +20,7 @@ docker pull "$IMAGE"
 "${stack[@]}" ps
 curl -fsS http://127.0.0.1:8080/api/health | tee health.json
 jq -e --arg sha "$GITHUB_SHA" '.status=="ok" and .db=="ok" and .instance==$sha' health.json
+
+if [[ ${ROLLBACK_DEMO:-false} == true ]]; then
+  bash lab3/rollback.sh "$RUNNER_TEMP/override.yml"
+fi

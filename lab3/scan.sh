@@ -8,7 +8,7 @@ for level in HIGH CRITICAL; do
   count=$(jq --arg level "$level" '[.Results[].Vulnerabilities[]? | select(.Severity == $level)] | length' report.json)
   echo "$level = $count" | tee -a "$GITHUB_STEP_SUMMARY"
 done
-jq -r '.Results[].Vulnerabilities[]? | select(.Severity == "CRITICAL") | [.VulnerabilityID,.PkgName,.InstalledVersion,.FixedVersion] | @tsv' report.json
+jq -r '.Results[].Vulnerabilities[]? | select(.Severity == "HIGH" or .Severity == "CRITICAL") | [.Severity,.VulnerabilityID,.PkgName,.InstalledVersion,.FixedVersion] | @tsv' report.json
 if (( count > 0 )); then
   echo "::error::CRITICAL vulnerabilities found"
   exit 1

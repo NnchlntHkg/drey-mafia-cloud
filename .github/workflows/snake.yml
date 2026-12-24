@@ -38,4 +38,7 @@ jobs:
           docker push "$IMAGE"
           docker image rm "$IMAGE"
       - name: Deploy and check
+        env:
+          SNAKE_PASSWORD: ${{ secrets.SNAKE_CI_PASSWORD }}
+          ROLLBACK_DEMO: ${{ github.ref == 'refs/heads/lab3' }}
         run: bash lab3/deploy.sh
