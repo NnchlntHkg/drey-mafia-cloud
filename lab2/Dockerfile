@@ -1,11 +1,11 @@
-FROM python:3.13.1-bookworm AS builder
+FROM python:3.13.18-alpine3.24 AS builder
 WORKDIR /build
 COPY requirements.txt .
 RUN python -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
 
-FROM python:3.13.1-bookworm
+FROM python:3.13.18-alpine3.24
 ENV PATH="/opt/venv/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 SERVE_FRONTEND=0
-RUN useradd --system --uid 10001 --no-create-home --shell /usr/sbin/nologin snake
+RUN apk upgrade --no-cache && adduser -S -D -H -u 10001 snake
 WORKDIR /srv
 COPY --from=builder /opt/venv /opt/venv
 COPY app.py .

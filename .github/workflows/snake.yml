@@ -15,10 +15,10 @@ jobs:
     env:
       IMAGE: localhost:5000/snake:${{ github.sha }}
     steps:
-      - uses: actions/checkout@v4.2.2
+      - uses: actions/checkout@v5.0.0
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5.6.0
+      - uses: actions/setup-python@v6.0.0
         with:
           python-version: '3.13'
           cache: pip

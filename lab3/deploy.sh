@@ -5,13 +5,13 @@ echo "::add-mask::$SNAKE_PASSWORD"
 cat > "$RUNNER_TEMP/override.yml" <<'YAML'
 services:
   db:
-    image: postgres:16.9-alpine3.21
+    image: postgres:16.9-alpine
   backend:
     image: ${IMAGE:?}
     environment:
       INSTANCE_ID: ${GITHUB_SHA:?}
   frontend:
-    image: nginx:1.28.0-alpine3.21
+    image: nginx:1.28.0-alpine
 YAML
 stack=(docker compose -f lab2/docker-compose.yml -f "$RUNNER_TEMP/override.yml")
 trap '"${stack[@]}" down -v' EXIT
