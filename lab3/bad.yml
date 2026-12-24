@@ -1,0 +1,11 @@
+name: Snake naive
+on: workflow_dispatch
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build --no-cache -t snake:latest -f lab2/Dockerfile app/backend
+      - run: |
+          echo '{"services":{"backend":{"image":"snake:latest"}}}' > override.yml
+          docker compose -f lab2/docker-compose.yml -f override.yml up -d --no-build

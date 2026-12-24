@@ -9,4 +9,5 @@
 | [Лаба 1](lab1/README.md) | nginx: HTTPS, балансировка, отказоустойчивость | ✅ |
 | [Лаба 2](lab2/README.md) | Docker | ✅ |
 | [Лаба 2 со звёздочкой](lab2/star/README.md) | Восстановление и проверка лимитов | ✅ |
-| [Лаба 3](lab3/README.md) | CI/CD | — |
+| [Лаба 3](lab3/README.md) | CI/CD | ✅ |
+| [Лаба 3 со звёздочкой](lab3/README.md#rollback) | Откат релиза | ✅ |
